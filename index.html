@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бизнес-система — Помощь студентам</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg:#F0F2F6; --bg2:#E6E9F0;
+  --surface:#fff; --surface2:#F5F7FA;
+  --border:#DDE1EB;
+  --text:#1A1D2E; --text2:#3D4163; --muted:#8891AA;
+  --blue:#3B6EE8;   --bluel:#EBF1FD;
+  --green:#1A9E6A;  --greenl:#E8F8F2;
+  --red:#D94040;    --redl:#FDEAEA;
+  --yellow:#C97D0A; --yellowl:#FEF5E6;
+  --purple:#7048D8; --purplel:#F0ECFD;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.06);
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+  --r:14px; --rl:20px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Golos Text',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:9999;background:var(--surface);border-bottom:2px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.07);display:flex;align-items:stretch;height:56px;}
+.nav-brand{display:flex;align-items:center;padding:0 20px;border-right:1px solid var(--border);flex-shrink:0;min-width:116px;}
+.nav-logo{font-family:'Unbounded',sans-serif;font-size:11px;font-weight:900;line-height:1.3;color:var(--text);}
+.nav-logo em{font-style:normal;color:var(--blue);}
+.nav-tabs{display:flex;align-items:stretch;flex:1;overflow-x:auto;scrollbar-width:none;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{display:flex;align-items:center;gap:8px;padding:0 22px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;border-top:3px solid transparent;transition:all .2s;white-space:nowrap;flex-shrink:0;user-select:none;}
+.nav-tab:hover{color:var(--text);background:var(--surface2);}
+.nav-tab.active{color:var(--blue);border-bottom-color:var(--blue);background:var(--bluel);}
+.nav-tab .ti{font-size:15px;}
+.nav-tab .tn{font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;background:var(--bg2);color:var(--muted);padding:2px 6px;border-radius:4px;}
+.nav-tab.active .tn{background:var(--bluel);color:var(--blue);}
+.sp{display:none;min-height:100vh;padding-top:56px;}
+.sp.active{display:block;}
+.pi{max-width:1280px;margin:0 auto;padding:36px 28px 60px;}
+.ph{margin-bottom:32px;}
+.ph h1{font-family:'Unbounded',sans-serif;font-size:clamp(24px,3vw,40px);font-weight:900;line-height:1.1;}
+.ph h1 em{font-style:normal;color:var(--blue);}
+.ph p{color:var(--muted);font-size:14px;margin-top:7px;}
+.sl{font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:32px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+.ai{background:var(--bluel);border:1.5px solid rgba(59,110,232,.2);border-radius:var(--r);padding:14px 18px;font-size:13px;color:var(--blue);font-weight:500;margin-bottom:24px;}
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px;}
+@media(max-width:800px){.kgrid{grid-template-columns:1fr 1fr;}}
+.kc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow-sm);}
+.kl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin-bottom:6px;}
+.kv{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:900;}
+.ks{font-size:12px;color:var(--muted);margin-top:5px;}
+/* Marketing */
+.mkt-chs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+@media(max-width:1000px){.mkt-chs{grid-template-columns:1fr 1fr;}}
+.mch{border-radius:var(--r);padding:16px;border:1.5px solid;}
+.ch-now{background:#FEF5F5;border-color:rgba(217,64,64,.18);}
+.ch-soon{background:#FFFBF0;border-color:rgba(201,125,10,.18);}
+.ch-later{background:#F0FAF5;border-color:rgba(26,158,106,.18);}
+.cpri{font-size:11px;font-weight:700;margin-bottom:6px;}
+.cnm{font-size:14px;font-weight:700;margin-bottom:4px;}
+.csp,.cco{font-size:12px;color:var(--muted);margin-bottom:2px;}
+.cst{font-size:13px;color:#F59E0B;margin:6px 0;}
+.cac{font-size:12px;font-weight:600;color:var(--text2);}
+.qws{display:flex;flex-direction:column;gap:14px;}
+.qw{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;display:grid;grid-template-columns:48px 1fr;gap:16px;box-shadow:var(--shadow-sm);}
+.qnum{font-family:'Unbounded',sans-serif;font-size:30px;font-weight:900;color:var(--border);line-height:1;}
+.qttl{font-size:15px;font-weight:700;margin-bottom:3px;}
+.qtm{font-size:12px;color:var(--muted);margin-bottom:10px;}
+.qul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.qul li{font-size:13px;color:var(--text2);padding-left:16px;position:relative;line-height:1.5;}
+.qul li::before{content:"→";position:absolute;left:0;color:var(--muted);font-size:11px;top:2px;}
+.qscr{background:var(--surface2);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px;}
+.qscrL{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:5px;}
+.tw{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;overflow-x:auto;box-shadow:var(--shadow-sm);}
+.tt{width:100%;border-collapse:collapse;}
+.tt th{background:var(--surface2);padding:10px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);}
+.tt td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--bg2);vertical-align:top;line-height:1.5;}
+.tt tr:last-child td{border-bottom:none;}
+.tt tr:hover td{background:var(--surface2);}
+.srfg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:700px){.srfg{grid-template-columns:1fr;}}
+.srfc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm);}
+.srfic{font-size:24px;margin-bottom:10px;}
+.srftt{font-size:14px;font-weight:700;margin-bottom:8px;}
+.srftx{font-size:13px;color:var(--text2);line-height:1.6;}
+.rmg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:800px){.rmg{grid-template-columns:1fr 1fr;}}
+.rmp{border-radius:var(--r);padding:18px;border:1.5px solid;}
+.rm1{background:#FFF6ED;border-color:rgba(245,124,0,.2);}
+.rm2{background:var(--bluel);border-color:rgba(59,110,232,.2);}
+.rm3{background:var(--greenl);border-color:rgba(26,158,106,.2);}
+.rm4{background:var(--purplel);border-color:rgba(112,72,216,.2);}
+.rmwk{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px;}
+.rmnm{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;margin-bottom:6px;line-height:1.3;}
+.rmgl{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:8px;}
+.rmtk{font-size:12px;color:var(--text2);line-height:1.6;}
+/* Voronka */
+.vor-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:20px;}
+.vor-stats{display:flex;gap:12px;flex-wrap:wrap;}
+.vsc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;text-align:center;box-shadow:var(--shadow-sm);min-width:100px;}
+.vsc-n{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:900;color:var(--blue);}
+.vsc-l{font-size:11px;color:var(--muted);margin-top:3px;}
+.fwrap{display:flex;flex-direction:column;gap:4px;margin-bottom:32px;}
+.stage{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:box-shadow .2s,border-color .2s;}
+.stage:hover{box-shadow:var(--shadow);border-color:rgba(59,110,232,.4);}
+.stage.active{border-color:var(--blue);box-shadow:var(--shadow);}
+.si{display:grid;grid-template-columns:8px 52px 1fr auto;align-items:center;gap:14px;padding:14px 18px;}
+.sstrip{width:8px;height:44px;border-radius:4px;flex-shrink:0;}
+.snum{font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1em;}
+.stitle{font-size:15px;font-weight:700;color:var(--text);}
+.ssub{font-size:12px;color:var(--muted);margin-top:2px;}
+.smets{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.smet{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sval{font-weight:700;color:var(--text2);}
+.sdet{display:none;padding:20px 24px 24px;border-top:1px solid var(--border);background:var(--surface2);}
+.stage.active .sdet{display:block;}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.dgrid{grid-template-columns:1fr;}}
+.dblk h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:10px;}
+.dblk ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.dblk ul li{font-size:13px;color:var(--text2);padding-left:15px;position:relative;line-height:1.5;}
+.dblk ul li::before{content:"→";position:absolute;left:0;color:var(--muted);font-size:11px;top:1px;}
+.scrbox{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:14px 16px;font-size:13px;color:var(--text2);line-height:1.7;margin-top:8px;}
+.scrlbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:6px;}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.stag{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:3px 10px;font-size:11px;color:var(--text2);font-weight:600;}
+.farr{text-align:center;font-size:16px;color:var(--muted);line-height:1;margin:2px 0;}
+.ctable{width:100%;border-collapse:collapse;}
+.ctable th{background:var(--surface2);padding:10px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);}
+.ctable td{padding:12px 14px;font-size:13px;border-bottom:1px solid var(--bg2);}
+.ctable tr:last-child td{border-bottom:none;}
+.ctable tr:hover td{background:var(--surface2);}
+.cbwrap{width:100px;}
+.cb{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden;}
+.cbf{height:100%;border-radius:3px;background:var(--blue);}
+.btgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+@media(max-width:700px){.btgrid{grid-template-columns:1fr;}}
+.lki{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm);}
+.lkic{font-size:22px;margin-bottom:10px;}
+.lktt{font-size:14px;font-weight:700;margin-bottom:5px;}
+.lkdsc{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.5;}
+.lkfix{font-size:13px;color:var(--green);font-weight:600;padding-left:16px;position:relative;}
+.lkfix::before{content:"✓";position:absolute;left:0;}
+.btcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--rl);padding:24px;box-shadow:var(--shadow-sm);}
+.clhint{font-size:12px;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+/* Ops */
+#page-ops{background:var(--bg);}
+#page-ops .tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:4px;position:sticky;top:56px;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+#page-ops .tab{padding:14px 18px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:7px;}
+#page-ops .tab:hover{color:var(--text);}
+#page-ops .tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+#page-ops .tab-icon{font-size:15px;}
+#page-ops .page{display:none;padding:28px 32px;}
+#page-ops .page.active{display:block;}
+#page-ops .page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+#page-ops .page-title{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;}
+#page-ops .page-sub{font-size:13px;color:var(--muted);margin-top:3px;}
+#page-ops .summary-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+#page-ops .sum-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);}
+#page-ops .sum-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;}
+#page-ops .sum-val{font-family:'Unbounded',sans-serif;font-size:22px;font-weight:900;}
+#page-ops .sum-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+#page-ops .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:inherit;}
+#page-ops .btn-primary{background:var(--blue);color:#fff;}
+#page-ops .btn-primary:hover{background:#2d5dcc;transform:translateY(-1px);}
+#page-ops .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);}
+#page-ops .btn-ghost:hover{background:var(--surface2);}
+#page-ops .kanban{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px;}
+#page-ops .kanban-col{background:var(--surface2);border-radius:16px;border:1px solid var(--border);min-height:480px;display:flex;flex-direction:column;}
+#page-ops .col-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+#page-ops .col-title{display:flex;align-items:center;gap:8px;}
+#page-ops .col-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+#page-ops .col-name{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+#page-ops .col-count{background:rgba(0,0,0,.06);border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700;color:var(--muted);}
+#page-ops .col-cards{padding:10px;display:flex;flex-direction:column;gap:8px;flex:1;}
+#page-ops .add-card{margin:10px;border:1.5px dashed var(--border);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--muted);cursor:pointer;transition:all .2s;}
+#page-ops .add-card:hover{border-color:var(--blue);color:var(--blue);background:var(--bluel);}
+#page-ops .card{background:var(--surface);border-radius:12px;padding:14px;border:1px solid var(--border);cursor:pointer;transition:all .2s;}
+#page-ops .card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+#page-ops .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;}
+#page-ops .card-type{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:6px;white-space:nowrap;}
+#page-ops .card-urgent{background:var(--redl);color:var(--red);font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;}
+#page-ops .card-title{font-size:13px;font-weight:600;line-height:1.4;}
+#page-ops .card-subject{font-size:12px;color:var(--muted);margin-top:3px;}
+#page-ops .card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+#page-ops .meta-chip{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:3px 8px;}
+#page-ops .meta-chip.warn{color:var(--yellow);background:var(--yellowl);border-color:rgba(201,125,10,.2);}
+#page-ops .meta-chip.danger{color:var(--red);background:var(--redl);border-color:rgba(217,64,64,.2);}
+#page-ops .card-progress{margin-top:10px;}
+#page-ops .progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+#page-ops .progress-fill{height:100%;border-radius:2px;transition:width .4s;}
+#page-ops .progress-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;}
+#page-ops .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+#page-ops .author-badge{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);}
+#page-ops .author-avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;}
+#page-ops .card-price{font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;color:var(--green);}
+#page-ops .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+#page-ops .data-table{width:100%;border-collapse:collapse;}
+#page-ops .data-table th{background:var(--surface2);padding:12px 16px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;border-bottom:1px solid var(--border);}
+#page-ops .data-table td{padding:14px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+#page-ops .data-table tr:last-child td{border-bottom:none;}
+#page-ops .data-table tr:hover td{background:var(--surface2);}
+#page-ops .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;}
+#page-ops .badge-green{background:var(--greenl);color:var(--green);}
+#page-ops .badge-yellow{background:var(--yellowl);color:var(--yellow);}
+#page-ops .badge-red{background:var(--redl);color:var(--red);}
+#page-ops .badge-blue{background:var(--bluel);color:var(--blue);}
+#page-ops .badge-purple{background:var(--purplel);color:var(--purple);}
+#page-ops .stars{color:#F59E0B;font-size:12px;letter-spacing:1px;}
+#page-ops .fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+#page-ops .fin-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+#page-ops .fin-card h3{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+#page-ops .fin-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;}
+#page-ops .fin-row:last-child{border-bottom:none;}
+#page-ops .fin-row .label{color:var(--muted);}
+#page-ops .fin-row .val{font-weight:600;font-family:'Unbounded',sans-serif;font-size:13px;}
+#page-ops .fin-total{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--bluel);border-radius:10px;margin-top:12px;}
+#page-ops .fin-total .label{font-weight:700;color:var(--blue);font-size:14px;}
+#page-ops .fin-total .val{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:var(--blue);}
+#page-ops .deadline-list{display:flex;flex-direction:column;gap:8px;}
+#page-ops .deadline-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;}
+#page-ops .deadline-item.danger{border-color:rgba(217,64,64,.25);background:var(--redl);}
+#page-ops .deadline-item.warn{border-color:rgba(201,125,10,.25);background:var(--yellowl);}
+#page-ops .deadline-item.ok{border-color:rgba(26,158,106,.25);background:var(--greenl);}
+#page-ops .dl-date{font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;min-width:80px;}
+#page-ops .dl-info{flex:1;}
+#page-ops .dl-title{font-size:13px;font-weight:600;}
+#page-ops .dl-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+#page-ops .dl-days{font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap;}
+#page-ops .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px);}
+#page-ops .modal{background:var(--surface);border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+#page-ops .modal-header{padding:24px 28px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+#page-ops .modal-title{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;}
+#page-ops .modal-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:16px;color:var(--muted);display:flex;align-items:center;justify-content:center;}
+#page-ops .modal-close:hover{background:var(--surface2);}
+#page-ops .modal-body{padding:24px 28px;}
+#page-ops .modal-footer{padding:16px 28px 24px;display:flex;gap:10px;justify-content:flex-end;}
+#page-ops .form-group{margin-bottom:16px;}
+#page-ops .form-label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:block;}
+#page-ops .form-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;color:var(--text);background:var(--surface);transition:border-color .2s;outline:none;}
+#page-ops .form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,110,232,.1);}
+#page-ops .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+#page-ops .rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+#page-ops .rule-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+#page-ops .rule-card h3{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+#page-ops .rule-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;}
+#page-ops .rule-item:last-child{border-bottom:none;}
+#page-ops .rule-item .ri-time{font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;color:var(--blue);background:var(--bluel);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+#page-ops .redlines{background:var(--redl);border:1.5px solid rgba(217,64,64,.2);border-radius:16px;padding:20px;}
+#page-ops .redlines h3{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:var(--red);margin-bottom:14px;}
+#page-ops .redline-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(217,64,64,.1);font-size:13px;color:#7B1C1C;}
+#page-ops .redline-item:last-child{border-bottom:none;}
+#page-ops .redline-item::before{content:"✗";color:var(--red);font-weight:900;flex-shrink:0;}
+/* Fin */
+#page-fin{background:var(--bg);}
+#page-fin .wrap{max-width:1340px;margin:0 auto;padding:36px 28px;}
+#page-fin .hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+#page-fin .hdr h1{font-family:'Unbounded',sans-serif;font-size:clamp(22px,3vw,38px);font-weight:900;line-height:1.1;}
+#page-fin .hdr h1 span{color:var(--green);}
+#page-fin .hdr p{color:var(--muted);font-size:13px;margin-top:6px;}
+#page-fin .goal-badge{background:linear-gradient(135deg,var(--greenl),var(--bluel));border:1.5px solid rgba(26,158,106,.25);border-radius:16px;padding:16px 24px;text-align:center;min-width:200px;}
+#page-fin .goal-badge .top{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:700;margin-bottom:4px;}
+#page-fin .goal-badge .num{font-family:'Unbounded',sans-serif;font-size:24px;font-weight:900;}
+#page-fin .goal-badge .sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;}
+#page-fin .main-grid{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start;}
+@media(max-width:1020px){#page-fin .main-grid{grid-template-columns:1fr;}}
+#page-fin .controls{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;position:sticky;top:76px;box-shadow:var(--shadow-sm);}
+#page-fin .ctrl-title{font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:20px;}
+#page-fin .ctrl-sec{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;margin-top:4px;}
+#page-fin .ctrl-group{margin-bottom:20px;}
+#page-fin .ctrl-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+#page-fin .ctrl-name{font-size:13px;font-weight:600;color:var(--text2);}
+#page-fin .ctrl-val{font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;color:var(--green);background:var(--greenl);padding:3px 9px;border-radius:7px;}
+#page-fin .ctrl-val-r{color:var(--red);background:var(--redl);}
+#page-fin .ctrl-val-b{color:var(--blue);background:var(--bluel);}
+#page-fin input[type=range]{-webkit-appearance:none;width:100%;height:4px;border-radius:2px;background:var(--bg2);outline:none;cursor:pointer;}
+#page-fin input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--green);border:2.5px solid #fff;box-shadow:0 1px 5px rgba(26,158,106,.4);cursor:pointer;transition:transform .15s;}
+#page-fin input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);}
+#page-fin .ctrl-mm{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:3px;}
+#page-fin .divider{height:1px;background:var(--border);margin:14px 0;}
+#page-fin .sc-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+#page-fin .sc-btn{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;cursor:pointer;transition:all .2s;font-size:11px;color:var(--muted);font-family:'Unbounded',sans-serif;font-weight:700;}
+#page-fin .sc-btn:hover{border-color:var(--blue);color:var(--blue);}
+#page-fin .sc-btn.active{background:var(--bluel);border-color:var(--blue);color:var(--blue);}
+#page-fin .right{display:flex;flex-direction:column;gap:16px;}
+#page-fin .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:800px){#page-fin .kpi-row{grid-template-columns:1fr 1fr;}}
+#page-fin .kpi{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);}
+#page-fin .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:6px;font-weight:600;}
+#page-fin .kpi-val{font-family:'Unbounded',sans-serif;font-size:21px;font-weight:900;}
+#page-fin .kpi-sub{font-size:12px;color:var(--muted);margin-top:5px;}
+#page-fin .month-goal{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm);}
+#page-fin .mg-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+#page-fin .mg-title{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:900;}
+#page-fin .mg-note{font-size:12px;color:var(--muted);background:var(--surface2);padding:5px 12px;border-radius:8px;border:1px solid var(--border);}
+#page-fin .owners-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+#page-fin .owner-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:18px;}
+#page-fin .owner-name{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;margin-bottom:3px;}
+#page-fin .owner-desc{font-size:12px;color:var(--muted);margin-bottom:12px;}
+#page-fin .owner-val{font-family:'Unbounded',sans-serif;font-size:30px;font-weight:900;margin-bottom:10px;}
+#page-fin .prog-wrap{height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;margin-bottom:5px;}
+#page-fin .prog-fill{height:100%;border-radius:4px;transition:width .5s;}
+#page-fin .prog-lbls{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:10px;}
+#page-fin .goal-chip{display:inline-block;padding:5px 12px;border-radius:8px;font-size:12px;font-weight:700;}
+#page-fin .breakdown{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm);}
+#page-fin .bk-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;margin-bottom:20px;}
+#page-fin .bk-row{display:grid;grid-template-columns:1fr 70px 100px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bg2);}
+#page-fin .bk-row:last-child{border-bottom:none;}
+#page-fin .bk-name{font-size:13px;color:var(--text2);}
+#page-fin .bk-bar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;}
+#page-fin .bk-fill{height:100%;border-radius:3px;transition:width .5s;}
+#page-fin .bk-val{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;text-align:right;}
+#page-fin .total-box{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--greenl);border:1.5px solid rgba(26,158,106,.2);border-radius:12px;margin-top:14px;}
+#page-fin .total-box .lbl{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;color:var(--green);}
+#page-fin .total-box .val{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;color:var(--green);}
+#page-fin .each-box{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:var(--bluel);border:1px solid rgba(59,110,232,.15);border-radius:10px;margin-top:8px;}
+#page-fin .each-box .lbl{font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;color:var(--blue);}
+#page-fin .each-box .val{font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:var(--blue);}
+#page-fin .week-section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm);}
+#page-fin .wk-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;margin-bottom:4px;}
+#page-fin .wk-sub{font-size:13px;color:var(--muted);margin-bottom:18px;}
+#page-fin .wk-table{width:100%;border-collapse:collapse;}
+#page-fin .wk-table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:9px 12px;text-align:left;border-bottom:2px solid var(--border);font-weight:700;}
+#page-fin .wk-table td{padding:11px 12px;font-size:13px;border-bottom:1px solid var(--bg2);vertical-align:middle;}
+#page-fin .wk-table tr:last-child td{border-bottom:none;}
+#page-fin .wk-table tr:hover td{background:var(--surface2);}
+#page-fin .month-sep td{background:var(--bg2)!important;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding:6px 12px;}
+#page-fin .goal-row td{background:linear-gradient(90deg,rgba(26,158,106,.07),transparent)!important;}
+#page-fin .scenarios{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm);}
+#page-fin .sc-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;margin-bottom:18px;}
+#page-fin .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+#page-fin .sc-card{border-radius:14px;padding:18px;border:1.5px solid;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+#page-fin .sc-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+#page-fin .sc-pess{background:#FEF8F8;border-color:rgba(217,64,64,.2);}
+#page-fin .sc-base{background:var(--bluel);border-color:rgba(59,110,232,.25);}
+#page-fin .sc-opt{background:var(--greenl);border-color:rgba(26,158,106,.25);}
+#page-fin .sc-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;}
+#page-fin .sc-name{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;margin-bottom:10px;}
+#page-fin .sc-det{font-size:12px;color:var(--muted);line-height:1.65;}
+#page-fin .sc-res{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:900;margin-top:12px;}
+#page-fin .sc-res small{font-size:10px;font-weight:600;display:block;margin-top:3px;color:var(--muted);}
+#page-fin .sc-apl{font-size:11px;color:var(--muted);margin-top:6px;text-decoration:underline;cursor:pointer;}
+#page-fin .breakeven{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:var(--shadow-sm);}
+#page-fin .be-title{font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;margin-bottom:18px;}
+#page-fin .be-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+#page-fin .be-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:16px;}
+#page-fin .be-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;font-weight:600;}
+#page-fin .be-val{font-family:'Unbounded',sans-serif;font-size:20px;font-weight:900;}
+#page-fin .be-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+@media(max-width:600px){.top-nav{height:auto;flex-wrap:wrap;}.nav-tabs{width:100%;}.sp{padding-top:96px;}.pi{padding:20px 16px 40px;}}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="top-nav">
+  <div class="nav-brand"><div class="nav-logo">Студ.<br><em>Помощь</em></div></div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="switchPage('mkt',this)"><span class="ti">📣</span> Маркетинг <span class="tn">01</span></div>
+    <div class="nav-tab" onclick="switchPage('vor',this)"><span class="ti">🔽</span> Воронка продаж <span class="tn">02</span></div>
+    <div class="nav-tab" onclick="switchPage('ops',this)"><span class="ti">⚙️</span> Операционка <span class="tn">03</span></div>
+    <div class="nav-tab" onclick="switchPage('fin',this)"><span class="ti">💰</span> Финмодель <span class="tn">04</span></div>
+  </div>
+</nav>
+
+<!-- ═══ 01 МАРКЕТИНГ ═══ -->
+<div class="sp active" id="page-mkt">
+<div class="pi">
+  <div class="ph"><h1>План <em>маркетинга</em></h1><p>Помощь студентам · Толя &amp; Таня</p></div>
+  <div class="kgrid">
+    <div class="kc"><div class="kl">Сейчас заявок/нед</div><div class="kv" style="color:var(--red)">0–3</div><div class="ks">Отправная точка</div></div>
+    <div class="kc"><div class="kl">Цель за 4 недели</div><div class="kv" style="color:var(--blue)">15–20</div><div class="ks">Заявок в неделю</div></div>
+    <div class="kc"><div class="kl">Быстрый старт</div><div class="kv" style="color:var(--green)">24–48 ч</div><div class="ks">Авито + рассылка по базе</div></div>
+    <div class="kc"><div class="kl">Бюджет старта</div><div class="kv" style="color:var(--yellow)">0 ₽</div><div class="ks">Все каналы бесплатны</div></div>
+  </div>
+  <div class="ai">🎯 Правило: сначала бесплатные каналы (Авито + рассылка). Только после выхода на 8+ заявок/нед — вкладывать деньги в платное продвижение.</div>
+  <div class="sl">📡 Карта каналов</div>
+  <div class="mkt-chs">
+    <div class="mch ch-now"><div class="cpri">🔴 Прямо сейчас</div><div class="cnm">Авито</div><div class="csp">Результат: 1–3 дня</div><div class="cco">0–500 ₽/нед</div><div class="cst">★★★★★</div><div class="cac">Аудит + перезапуск объявлений</div></div>
+    <div class="mch ch-now"><div class="cpri">🔴 Прямо сейчас</div><div class="cnm">Рассылка по базе</div><div class="csp">Результат: 1–2 дня</div><div class="cco">0 ₽</div><div class="cst">★★★★☆</div><div class="cac">Письмо «давно не заказывали»</div></div>
+    <div class="mch ch-soon"><div class="cpri">🟡 Неделя 1–2</div><div class="cnm">ВКонтакте</div><div class="csp">Результат: 2–4 нед</div><div class="cco">0 ₽ (время)</div><div class="cst">★★★☆☆</div><div class="cac">1 пост в день, регулярно</div></div>
+    <div class="mch ch-soon"><div class="cpri">🟡 Неделя 1–2</div><div class="cnm">Сарафан</div><div class="csp">Непредсказуемо</div><div class="cco">0 ₽</div><div class="cst">★★★★☆</div><div class="cac">Отзывы + реферальная 500 ₽</div></div>
+    <div class="mch ch-later"><div class="cpri">🟢 Неделя 2+</div><div class="cnm">Telegram-чаты</div><div class="csp">Результат: 3–7 дней</div><div class="cco">0–1 000 ₽</div><div class="cst">★★★★☆</div><div class="cac">Студенческие чаты вузов</div></div>
+  </div>
+  <div class="sl">⚡ Три действия этой недели</div>
+  <div class="qws">
+    <div class="qw"><div class="qnum">01</div><div><div class="qttl">Аудит и перезапуск Авито</div><div class="qtm">День 1–2 · Ответственный: Толя</div><ul class="qul"><li>Заголовок: тип работы + предмет + срок — «Курсовая по экономике за 3 дня»</li><li>Добавить фото реальных работ с размытием — в 2–3 раза больше просмотров</li><li>Минимум 5 отзывов — попросить текущих клиентов написать</li><li>Первый абзац: боль студента. Последний: призыв «Напишите прямо сейчас»</li><li>Обновлять вручную каждый день — бесплатный подъём в поиске</li></ul></div></div>
+    <div class="qw"><div class="qnum">02</div><div><div class="qttl">Письмо по базе клиентов</div><div class="qtm">День 1–3 · Ответственный: Таня</div><div class="qscr"><div class="qscrL">Шаблон сообщения:</div>«Привет! Сейчас сезон сдачи — берём курсовые, дипломы, рефераты. Если нужно — пиши, сделаем быстро и качественно, как в прошлый раз. Для своих скидка 10% до [дата]. Напиши "хочу" и я пришлю детали»</div><ul class="qul"><li>Сегмент 1: заказывали 3–12 мес назад → напомнить о себе</li><li>Сегмент 2: спрашивали, но не заказали → дать скидку</li><li>Сегмент 3: лучшие клиенты → попросить рекомендацию другу</li></ul></div></div>
+    <div class="qw"><div class="qnum">03</div><div><div class="qttl">Оживить ВКонтакте</div><div class="qtm">Неделя 1–2 · Ответственный: Таня</div><ul class="qul"><li><strong>Пост-боль:</strong> «Сдача через 3 дня, а конь не валялся? Мы поможем — пиши»</li><li><strong>Кейс:</strong> «Взяли дипломную в пятницу — сдали в воскресенье вечером»</li><li><strong>Отзыв:</strong> реальный скрин + призыв к действию</li><li><strong>Оффер:</strong> «Только до пятницы — реферат за 990 ₽»</li></ul></div></div>
+  </div>
+  <div class="sl">📅 Еженедельный ритуал</div>
+  <div class="tw"><table class="tt"><thead><tr><th>День</th><th>Толя — Авито и продажи</th><th>Таня — Контент и рассылка</th></tr></thead><tbody>
+    <tr><td><strong>Пн</strong></td><td>Обновить все объявления, проверить статистику</td><td>Пост: боль клиента + решение</td></tr>
+    <tr><td><strong>Вт</strong></td><td>Поднять топ-3 объявления (если есть бюджет)</td><td>Рассылка: «давно не заказывали»</td></tr>
+    <tr><td><strong>Ср</strong></td><td>Добавить 1–2 новых объявления по горячим категориям</td><td>Сторис / клип: закулисье работы</td></tr>
+    <tr><td><strong>Чт</strong></td><td>Проверить конкурентов — цены и тексты</td><td>Пост: реальный отзыв клиента</td></tr>
+    <tr><td><strong>Пт</strong></td><td>Обновить фото в объявлениях</td><td>Пост: срочный заказ? Берём! + призыв</td></tr>
+    <tr><td><strong>Сб</strong></td><td>Ответить на все входящие, не оставлять на воскресенье</td><td>Активность в тематических группах вузов</td></tr>
+    <tr><td><strong>Вс</strong></td><td>Анализ недели: просмотры, заявки, конверсия</td><td>Запланировать контент на следующую неделю</td></tr>
+  </tbody></table></div>
+  <div class="sl">🌟 Система сарафана</div>
+  <div class="srfg">
+    <div class="srfc"><div class="srfic">⭐</div><div class="srftt">Запрос отзыва</div><div class="srftx">После каждой сдачи: «Если не сложно — оставьте отзыв на Авито. И если у друзей будет похожая задача — мы всегда поможем»</div></div>
+    <div class="srfc"><div class="srfic">🎁</div><div class="srftt">Реферальная программа</div><div class="srftx">«Приведи друга — получи 500 ₽ на следующий заказ». Сообщить всем клиентам в следующей рассылке</div></div>
+    <div class="srfc"><div class="srfic">📬</div><div class="srftt">Напоминание через 2 мес</div><div class="srftx">«Привет! Как дела с учёбой? Сессия на носу — если что-то нужно, мы здесь. Для своих скидка 10%»</div></div>
+  </div>
+  <div class="sl">🗺️ Дорожная карта — 4 недели</div>
+  <div class="rmg">
+    <div class="rmp rm1"><div class="rmwk">Неделя 1</div><div class="rmnm">Авито + Рассылка</div><div class="rmgl">Цель: 5–8 заявок</div><div class="rmtk">Аудит объявлений · Письмо по базе · Ответ за 15 мин</div></div>
+    <div class="rmp rm2"><div class="rmwk">Неделя 2</div><div class="rmnm">ВКонтакте + Telegram</div><div class="rmgl">Цель: 8–12 заявок</div><div class="rmtk">Регулярный контент · Студенческие чаты · Репосты</div></div>
+    <div class="rmp rm3"><div class="rmwk">Неделя 3</div><div class="rmnm">Сарафан + Система</div><div class="rmgl">Цель: 12–16 заявок</div><div class="rmtk">Реферальная программа · Собрать отзывы · Повторные продажи</div></div>
+    <div class="rmp rm4"><div class="rmwk">Неделя 4</div><div class="rmnm">Анализ + Масштаб</div><div class="rmgl">Цель: 15–20 заявок</div><div class="rmtk">Что сработало — делаем больше · Что нет — режем · Планируем месяц 2</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 02 ВОРОНКА ═══ -->
+<div class="sp" id="page-vor">
+<div class="pi">
+  <div class="vor-hdr">
+    <div class="ph" style="margin-bottom:0"><h1>Воронка <em>продаж</em></h1><p>7 этапов от первого контакта до повторной продажи · Толя &amp; Таня</p></div>
+    <div class="vor-stats">
+      <div class="vsc"><div class="vsc-n">7</div><div class="vsc-l">Этапов</div></div>
+      <div class="vsc"><div class="vsc-n" style="color:var(--green)">40–60%</div><div class="vsc-l">Конверсия</div></div>
+      <div class="vsc"><div class="vsc-n" style="color:var(--yellow)">15 мин</div><div class="vsc-l">Макс. ответ</div></div>
+    </div>
+  </div>
+  <div class="clhint">👆 Нажмите на этап — откроется скрипт и детали</div>
+  <div class="ai">🔑 Главное правило: скорость ответа решает всё. Более 30 минут = клиент ушёл к конкурентам с вероятностью 50%.</div>
+  <div class="fwrap">
+
+    <div class="stage" onclick="toggle(this)">
+      <div class="si"><div class="sstrip" style="background:#6C63FF"></div><div class="snum">01</div><div><div class="stitle">Первый контакт</div><div class="ssub">Авито · ВКонтакте · Telegram · Сарафан</div></div><div class="smets"><div class="smet"><div class="sdot" style="background:#6C63FF"></div><span class="sval">≤15 мин</span>&nbsp;ответ</div><div class="smet"><span class="sval">→ 90%</span>&nbsp;дальше</div></div></div>
+      <div class="sdet"><div class="dgrid">
+        <div class="dblk"><h4>📥 Источники заявок</h4><ul><li>Авито — основной канал, 60–70% заявок</li><li>ВКонтакте — сообщения в группу</li><li>Telegram — личные сообщения</li><li>Сарафан — от довольных клиентов</li></ul></div>
+        <div class="dblk"><h4>💬 Скрипт первого ответа</h4><div class="scrbox"><div class="scrlbl">Шаблон (скопируйте):</div>«Привет! 👋 Да, поможем! Расскажи подробнее — что за работа, предмет, когда нужно сдать?»</div></div>
+        <div class="dblk"><h4>⚠️ Частые ошибки</h4><ul><li>Ответ через 2–3 часа = потеря клиента</li><li>Шаблонный ответ без вопроса = нет диалога</li><li>«Напишите на почту» = лишний барьер</li></ul><div class="stags"><span class="stag">📱 Уведомления всегда вкл</span><span class="stag">⏱ Цель: 15 мин</span></div></div>
+      </div></div>
+    </div>
+    <div class="farr">▼</div>
+
+    <div class="stage" onclick="toggle(this)">
+      <div class="si"><div class="sstrip" style="background:#FF6584"></div><div class="snum">02</div><div><div class="stitle">Квалификация</div><div class="ssub">Выясняем детали заказа — 5–10 минут</div></div><div class="smets"><div class="smet"><div class="sdot" style="background:#FF6584"></div><span class="sval">5 вопросов</span></div><div class="smet"><span class="sval">→ 80%</span>&nbsp;к КП</div></div></div>
+      <div class="sdet"><div class="dgrid">
+        <div class="dblk"><h4>❓ 5 ключевых вопросов</h4><ul><li>Что за работа? (курсовая, реферат, диплом)</li><li>Предмет и университет?</li><li>Дедлайн — когда сдавать?</li><li>Есть методичка / требования?</li><li>Нужен антиплагиат — какой %?</li></ul></div>
+        <div class="dblk"><h4>📎 Что попросить прислать</h4><ul><li>Фото методички или задания</li><li>Примеры оформления (если есть)</li><li>Тему работы (если задана)</li><li>Уровень сложности / курс</li></ul></div>
+        <div class="dblk"><h4>💬 Скрипт</h4><div class="scrbox"><div class="scrlbl">Шаблон:</div>«Отлично! Чтобы назвать точную цену, уточни: тип работы, предмет, объём и дедлайн. Есть методичка?»</div></div>
+      </div></div>
+    </div>
+    <div class="farr">▼</div>
+
+    <div class="stage" onclick="toggle(this)">
+      <div class="si"><div class="sstrip" style="background:#43D9AD"></div><div class="snum">03</div><div><div class="stitle">Коммерческое предложение</div><div class="ssub">Конкретная цена — не «от...» — в течение 30 минут</div></div><div class="smets"><div class="smet"><div class="sdot" style="background:#43D9AD"></div><span class="sval">≤30 мин</span></div><div class="smet"><span class="sval">→ 60%</span>&nbsp;к оплате</div></div></div>
+      <div class="sdet"><div class="dgrid">
+        <div class="dblk"><h4>📋 Структура КП</h4><ul><li>Конкретная цена (не «от 3000»)</li><li>Дата сдачи (с буфером +1 день)</li><li>Что входит: объём, антиплагиат %</li><li>Бесплатные правки: минимум 2 раза</li><li>Условия: 50% сейчас / 50% после</li></ul></div>
+        <div class="dblk"><h4>💬 Скрипт КП</h4><div class="scrbox"><div class="scrlbl">Шаблон:</div>«Посмотрел(а) — берём! Курсовая по [предмет], 30–35 стр, антиплагиат 70%+. Цена: 3 500 ₽. Готово: [дата]. Правки: 2 раза бесплатно. Оплата: 1 750 ₽ сейчас, остаток после»</div></div>
+        <div class="dblk"><h4>💰 Ценообразование</h4><ul><li>Скидка максимум 10% (за отзыв)</li><li>Срочность &lt;24 ч = +30–50% к цене</li><li>Повторный клиент = 5–10% скидка</li><li>Диплом = индивидуальная цена</li></ul></div>
+      </div></div>
+    </div>
+    <div class="farr">▼</div>
+
+    <div class="stage" onclick="toggle(this)">
+      <div class="si"><div class="sstrip" style="background:#FFB347"></div><div class="snum">04</div><div><div class="stitle">Предоплата 50%</div><div class="ssub">Без предоплаты не берём в работу — правило без исключений</div></div><div class="smets"><div class="smet"><div class="sdot" style="background:#FFB347"></div><span class="sval">50% вперёд</span></div><div class="smet"><span class="sval">СБП / карта</span></div></div></div>
+      <div class="sdet"><div class="dgrid">
+        <div class="dblk"><h4>💳 После получения оплаты</h4><ul><li>Подтвердить получение сразу же</li><li>Передать бриф Тане в рабочий чат</li><li>Создать карточку в канбане</li><li>Сообщить срок сдачи клиенту письменно</li></ul></div>
+        <div class="dblk"><h4>💬 Скрипт получения оплаты</h4><div class="scrbox"><div class="scrlbl">Шаблон:</div>«Оплата получена! Берём в работу. Сдадим [дата] до [время]. Если будут вопросы — пишите сюда»</div></div>
+        <div class="dblk"><h4>🚫 Если клиент торгуется</h4><ul><li>«Скидка 10% если оставишь отзыв после»</li><li>«Рассрочка невозможна — это наше правило»</li><li>«Без предоплаты не берём — часто меняют условия по ходу»</li></ul></div>
+      </div></div>
+    </div>
+    <div class="farr">▼</div>
+
+    <div class="stage" onclick="toggle(this)">
+      <div class="si"><div class="sstrip" style="background:#5B8EF0"></div><div class="snum">05</div><div><div class="stitle">Выполнение работы</div><div class="ssub">AI + Таня / Авторы — по регламенту производства</div></div><div class="smets"><div class="smet"><div class="sdot" style="background:#5B8EF0"></div><span class="sval">По дедлайну</span></div><div class="smet"><span class="sval">→ 95%</span>&nbsp;сдача</div></div></div>
+      <div class="sdet"><div class="dgrid">
+        <div class="dblk"><h4>⚙️ Процесс производства</h4><ul><li>Бриф → роутинг (AI+Таня или автор)</li><li>Промежуточный статус клиенту на 50%</li><li>Проверка антиплагиата перед сдачей</li><li>Финальный чеклист качества</li></ul></div>
+        <div class="dblk"><h4>📢 Коммуникация с клиентом</h4><ul><li>На середине: «Работа идёт по плану, сдадим вовремя»</li><li>За день до: «Завтра сдаём — всё в порядке»</li><li>Молчание клиента пугает — пишите первыми</li></ul></div>
+        <div class="dblk"><h4>🔄 Правки</h4><ul><li>2 правки бесплатно — строго по ТЗ</li><li>Правки по содержанию = доп. оплата</li><li>Срок правок: 24 часа после запроса</li></ul></div>
+      </div></div>
+    </div>
+    <div class="farr">▼</div>
+
+    <div class="stage" onclick="toggle(this)">
+      <div class="si"><div class="sstrip" style="background:#FF7EB3"></div><div class="snum">06</div><div><div class="stitle">Сдача и финальная оплата</div><div class="ssub">Сначала оплата — потом файл. Всегда.</div></div><div class="smets"><div class="smet"><div class="sdot" style="background:#FF7EB3"></div><span class="sval">50% остаток</span></div><div class="smet"><span class="sval">→ 100%</span>&nbsp;закрыт</div></div></div>
+      <div class="sdet"><div class="dgrid">
+        <div class="dblk"><h4>📤 Порядок сдачи</h4><ul><li>Прислать превью (скрин первой страницы)</li><li>Запросить финальную оплату</li><li>После оплаты — прислать полный файл</li><li>Закрыть карточку в канбане</li></ul></div>
+        <div class="dblk"><h4>💬 Скрипт сдачи</h4><div class="scrbox"><div class="scrlbl">Шаблон:</div>«Готово! Вот превью. Переведи остаток [сумма] ₽ — и сразу пришлю полный файл 🙂»</div></div>
+        <div class="dblk"><h4>⭐ Запрос отзыва</h4><ul><li>«Если всё устроило — оставь отзыв на Авито, это нам очень помогает»</li><li>Напомнить через 2–3 дня если нет ответа</li><li>Отзыв = скидка 5% на следующий заказ</li></ul></div>
+      </div></div>
+    </div>
+    <div class="farr">▼</div>
+
+    <div class="stage" onclick="toggle(this)">
+      <div class="si"><div class="sstrip" style="background:#1A9E6A"></div><div class="snum">07</div><div><div class="stitle">Повторная продажа</div><div class="ssub">Довольный клиент = самый дешёвый новый заказ</div></div><div class="smets"><div class="smet"><div class="sdot" style="background:#1A9E6A"></div><span class="sval">+2 мес</span>&nbsp;касание</div><div class="smet"><span class="sval">→ 40%</span>&nbsp;возврат</div></div></div>
+      <div class="sdet"><div class="dgrid">
+        <div class="dblk"><h4>📬 Напоминание через 2 месяца</h4><ul><li>«Привет! Как сдали работу?»</li><li>«Сессия скоро — если что-то нужно, мы здесь»</li><li>«Для своих скидка 10% — как постоянному клиенту»</li></ul></div>
+        <div class="dblk"><h4>🎁 Реферальная программа</h4><ul><li>«Приведи друга — получишь 500 ₽ на следующий заказ»</li><li>Рассказать при сдаче и дублировать через 2 месяца</li><li>Отслеживать кто кого привёл</li></ul></div>
+        <div class="dblk"><h4>📊 База клиентов</h4><ul><li>Имя, контакт, что заказывал, когда</li><li>Сегментировать: разовые / повторные / VIP</li><li>VIP (3+ заказа) = личная скидка 15%</li></ul></div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <div class="sl">📊 Конверсионная таблица</div>
+  <div class="btcard">
+    <div style="overflow-x:auto"><table class="ctable">
+      <thead><tr><th>Этап</th><th>Входит</th><th>Конверсия</th><th>Визуал</th><th>Ключевое действие</th></tr></thead>
+      <tbody>
+        <tr><td>01 Первый контакт</td><td style="font-weight:700;color:var(--blue)">100 лидов</td><td style="font-weight:700;color:var(--blue)">90%</td><td class="cbwrap"><div class="cb"><div class="cbf" style="width:90%"></div></div></td><td>Ответить за 15 мин</td></tr>
+        <tr><td>02 Квалификация</td><td style="font-weight:700;color:var(--blue)">90 лидов</td><td style="font-weight:700;color:var(--blue)">80%</td><td class="cbwrap"><div class="cb"><div class="cbf" style="width:80%"></div></div></td><td>Задать 5 вопросов</td></tr>
+        <tr><td>03 КП</td><td style="font-weight:700;color:var(--yellow)">72 лида</td><td style="font-weight:700;color:var(--yellow)">60%</td><td class="cbwrap"><div class="cb"><div class="cbf" style="width:60%;background:var(--yellow)"></div></div></td><td>Конкретная цена за 30 мин</td></tr>
+        <tr><td>04 Предоплата</td><td style="font-weight:700;color:var(--yellow)">43 лида</td><td style="font-weight:700;color:var(--yellow)">70%</td><td class="cbwrap"><div class="cb"><div class="cbf" style="width:70%;background:var(--yellow)"></div></div></td><td>Никаких исключений</td></tr>
+        <tr><td>05–06 Сдача</td><td style="font-weight:700;color:var(--green)">30 лидов</td><td style="font-weight:700;color:var(--green)">95%</td><td class="cbwrap"><div class="cb"><div class="cbf" style="width:95%;background:var(--green)"></div></div></td><td>Качество + дедлайн</td></tr>
+        <tr><td>07 Повторная продажа</td><td style="font-weight:700;color:var(--green)">28 клиентов</td><td style="font-weight:700;color:var(--green)">40%</td><td class="cbwrap"><div class="cb"><div class="cbf" style="width:40%;background:var(--green)"></div></div></td><td>Рассылка через 2 мес</td></tr>
+      </tbody>
+    </table></div>
+    <div style="margin-top:14px;padding:12px 16px;background:var(--greenl);border-radius:10px;font-size:13px;color:var(--green);font-weight:600">
+      ✅ Итог: из 100 лидов → ~28 заказов → при чеке 5 000 ₽ = <strong>140 000 ₽ выручки</strong> с каждой сотни обращений
+    </div>
+  </div>
+
+  <div class="sl">🕳️ Дыры в воронке — где теряем клиентов</div>
+  <div class="btgrid">
+    <div class="lki"><div class="lkic">⏰</div><div class="lktt">Медленный ответ</div><div class="lkdsc">Ответ позже 30 минут — вероятность потери клиента 50%. После 2 часов — 80%.</div><div class="lkfix">Включить уведомления на все устройства, цель — 15 минут</div></div>
+    <div class="lki"><div class="lkic">💸</div><div class="lktt">Нет конкретной цены</div><div class="lkdsc">«Цена от 2000» отпугивает. Клиент уходит к тому, кто называет точную цифру сразу.</div><div class="lkfix">Называть точную сумму в течение 30 минут после квалификации</div></div>
+    <div class="lki"><div class="lkic">🚫</div><div class="lktt">Работа без предоплаты</div><div class="lkdsc">Без предоплаты клиент может исчезнуть после получения работы. Потеря времени и денег.</div><div class="lkfix">Правило без исключений: 50% вперёд, иначе не берём в работу</div></div>
+    <div class="lki"><div class="lkic">🔇</div><div class="lktt">Тишина во время выполнения</div><div class="lkdsc">Клиент не знает что происходит → нервничает → отменяет. Молчание убивает доверие.</div><div class="lkfix">Обязательный апдейт на 50% готовности: «Всё идёт по плану»</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ 03 ОПЕРАЦИОНКА ═══ -->
+<div class="sp" id="page-ops">
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="showPage('kanban')"><span class="tab-icon">📋</span> Заказы</div>
+  <div class="tab" onclick="showPage('deadlines')"><span class="tab-icon">⏰</span> Дедлайны</div>
+  <div class="tab" onclick="showPage('authors')"><span class="tab-icon">👥</span> Авторы</div>
+  <div class="tab" onclick="showPage('finance')"><span class="tab-icon">💰</span> Финансы</div>
+  <div class="tab" onclick="showPage('rules')"><span class="tab-icon">📌</span> Регламент</div>
+</div>
+
+<!-- =================== KANBAN =================== -->
+<div class="page active" id="page-kanban">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Канбан заказов</div>
+      <div class="page-sub">Все активные заказы — видны статус, дедлайн, автор и деньги</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal()">+ Новый заказ</button>
+  </div>
+
+  <div class="summary-row">
+    <div class="sum-card">
+      <div class="sum-label">Активных заказов</div>
+      <div class="sum-val" id="total-orders">8</div>
+      <div class="sum-sub">Прямо сейчас</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Сдать сегодня</div>
+      <div class="sum-val" style="color:var(--red)" id="today-orders">2</div>
+      <div class="sum-sub">Срочно проверить</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">В работе у авторов</div>
+      <div class="sum-val" style="color:var(--c3)">5</div>
+      <div class="sum-sub">Требуют контроля</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Ожидают оплаты</div>
+      <div class="sum-val" style="color:var(--c5)">3 200 ₽</div>
+      <div class="sum-sub">Остаток к получению</div>
+    </div>
+  </div>
+
+  <div class="kanban">
+
+    <!-- COL 1: NEW -->
+    <div class="kanban-col">
+      <div class="col-header">
+        <div class="col-title">
+          <div class="col-dot" style="background:var(--c1)"></div>
+          <div class="col-name">Новые</div>
+        </div>
+        <div class="col-count">2</div>
+      </div>
+      <div class="col-cards">
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c1l);color:var(--c1)">Курсовая</span>
+          </div>
+          <div class="card-title">Маркетинговый анализ рынка</div>
+          <div class="card-subject">Маркетинг · МГТУ</div>
+          <div class="card-meta">
+            <span class="meta-chip">📅 Сдать: 20 фев</span>
+            <span class="meta-chip">📄 35 стр</span>
+            <span class="meta-chip">🔒 75%</span>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:#E2E6EF; color:var(--muted)">?</div>
+              Не назначен
+            </div>
+            <div class="card-price">3 500 ₽</div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c4l);color:var(--c4)">Реферат</span>
+            <span class="card-urgent">🔥 Срочно</span>
+          </div>
+          <div class="card-title">История экономических учений</div>
+          <div class="card-subject">Экономика · РЭУ Плеханова</div>
+          <div class="card-meta">
+            <span class="meta-chip danger">📅 Сдать: 15 фев</span>
+            <span class="meta-chip">📄 15 стр</span>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:#E2E6EF; color:var(--muted)">?</div>
+              Не назначен
+            </div>
+            <div class="card-price">1 200 ₽</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="add-card" onclick="openModal()">+ Добавить заказ</div>
+    </div>
+
+    <!-- COL 2: IN PROGRESS -->
+    <div class="kanban-col">
+      <div class="col-header">
+        <div class="col-title">
+          <div class="col-dot" style="background:var(--c3)"></div>
+          <div class="col-name">В работе</div>
+        </div>
+        <div class="col-count">3</div>
+      </div>
+      <div class="col-cards">
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c6l);color:var(--c6)">Диплом</span>
+          </div>
+          <div class="card-title">Анализ финансовой устойчивости предприятия</div>
+          <div class="card-subject">Финансы · СПбГУЭФ</div>
+          <div class="card-meta">
+            <span class="meta-chip warn">📅 Сдать: 18 фев</span>
+            <span class="meta-chip">📄 70 стр</span>
+            <span class="meta-chip">🔒 80%</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-bar"><div class="progress-fill" style="width:60%;background:var(--c6)"></div></div>
+            <div class="progress-label"><span>Прогресс</span><span>60%</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:var(--c6)">АС</div>
+              Алексей С.
+            </div>
+            <div class="card-price">12 000 ₽</div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c1l);color:var(--c1)">Курсовая</span>
+          </div>
+          <div class="card-title">Гражданско-правовые договоры</div>
+          <div class="card-subject">Право · НИУ ВШЭ</div>
+          <div class="card-meta">
+            <span class="meta-chip">📅 Сдать: 22 фев</span>
+            <span class="meta-chip">📄 30 стр</span>
+            <span class="meta-chip">🔒 70%</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-bar"><div class="progress-fill" style="width:30%;background:var(--c1)"></div></div>
+            <div class="progress-label"><span>Прогресс</span><span>30%</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:var(--c3)">МК</div>
+              Мария К.
+            </div>
+            <div class="card-price">4 000 ₽</div>
+          </div>
+        </div>
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c2l);color:var(--c2)">Контрольная</span>
+          </div>
+          <div class="card-title">Теория вероятностей. Вариант 12</div>
+          <div class="card-subject">Математика · НГТУ</div>
+          <div class="card-meta">
+            <span class="meta-chip">📅 Сдать: 16 фев</span>
+            <span class="meta-chip">📄 10 стр</span>
+          </div>
+          <div class="card-progress">
+            <div class="progress-bar"><div class="progress-fill" style="width:80%;background:var(--c2)"></div></div>
+            <div class="progress-label"><span>Прогресс</span><span>80%</span></div>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:var(--c5)">ДВ</div>
+              Дмитрий В.
+            </div>
+            <div class="card-price">1 800 ₽</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="add-card" onclick="openModal()">+ Добавить заказ</div>
+    </div>
+
+    <!-- COL 3: REVIEW -->
+    <div class="kanban-col">
+      <div class="col-header">
+        <div class="col-title">
+          <div class="col-dot" style="background:var(--c2)"></div>
+          <div class="col-name">Проверка</div>
+        </div>
+        <div class="col-count">1</div>
+      </div>
+      <div class="col-cards">
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c2l);color:var(--c2)">Эссе</span>
+          </div>
+          <div class="card-title">Цифровая трансформация бизнеса</div>
+          <div class="card-subject">Менеджмент · МГУ</div>
+          <div class="card-meta">
+            <span class="meta-chip">📅 Сдать: 15 фев</span>
+            <span class="meta-chip">📄 12 стр</span>
+            <span class="meta-chip warn">🔍 Антиплаг?</span>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:var(--c4)">НП</div>
+              Наталья П.
+            </div>
+            <div class="card-price">2 200 ₽</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="add-card" onclick="openModal()">+ Добавить заказ</div>
+    </div>
+
+    <!-- COL 4: DELIVERY -->
+    <div class="kanban-col">
+      <div class="col-header">
+        <div class="col-title">
+          <div class="col-dot" style="background:var(--c4)"></div>
+          <div class="col-name">Сдача</div>
+        </div>
+        <div class="col-count">1</div>
+      </div>
+      <div class="col-cards">
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c3l);color:var(--c3)">Курсовая</span>
+          </div>
+          <div class="card-title">Логистика и управление цепями поставок</div>
+          <div class="card-subject">Логистика · МАДИ</div>
+          <div class="card-meta">
+            <span class="meta-chip">✅ Готово</span>
+            <span class="meta-chip warn">💰 Ждём доплату</span>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:var(--c3)">АС</div>
+              Алексей С.
+            </div>
+            <div class="card-price">+2 000 ₽</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="add-card" onclick="openModal()">+ Добавить заказ</div>
+    </div>
+
+    <!-- COL 5: DONE -->
+    <div class="kanban-col">
+      <div class="col-header">
+        <div class="col-title">
+          <div class="col-dot" style="background:var(--c5)"></div>
+          <div class="col-name">Закрыто</div>
+        </div>
+        <div class="col-count">5</div>
+      </div>
+      <div class="col-cards">
+
+        <div class="card" onclick="openCard(this)">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c5l);color:var(--c5)">✅ Выполнен</span>
+          </div>
+          <div class="card-title">Налоговый учёт и отчётность</div>
+          <div class="card-subject">Бухучёт · РАНХиГС</div>
+          <div class="card-meta">
+            <span class="meta-chip">💳 Оплачено</span>
+            <span class="meta-chip">⭐ Отзыв: дан</span>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:var(--c6)">МК</div>
+              Мария К.
+            </div>
+            <div class="card-price">3 500 ₽</div>
+          </div>
+        </div>
+
+        <div class="card" style="opacity:.6">
+          <div class="card-top">
+            <span class="card-type" style="background:var(--c5l);color:var(--c5)">✅ Выполнен</span>
+          </div>
+          <div class="card-title">Реферат по психологии</div>
+          <div class="card-subject">Психология · МПГУ</div>
+          <div class="card-meta">
+            <span class="meta-chip">💳 Оплачено</span>
+          </div>
+          <div class="card-footer">
+            <div class="author-badge">
+              <div class="author-avatar" style="background:var(--c4)">НП</div>
+              Наталья П.
+            </div>
+            <div class="card-price">900 ₽</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =================== DEADLINES =================== -->
+<div class="page" id="page-deadlines">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Дедлайны</div>
+      <div class="page-sub">Ближайшие сдачи — отсортированы по срочности</div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="sum-card">
+      <div class="sum-label">🔴 Сегодня / просрочено</div>
+      <div class="sum-val" style="color:var(--red)">2</div>
+      <div class="sum-sub">Действовать немедленно</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">🟡 Завтра–3 дня</div>
+      <div class="sum-val" style="color:var(--c2)">3</div>
+      <div class="sum-sub">Проверить статус</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">🟢 4–7 дней</div>
+      <div class="sum-val" style="color:var(--c5)">2</div>
+      <div class="sum-sub">Идём по плану</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">📅 Далее</div>
+      <div class="sum-val">1</div>
+      <div class="sum-sub">Мониторим</div>
+    </div>
+  </div>
+
+  <div class="deadline-list">
+
+    <div class="deadline-item danger">
+      <div class="dl-date" style="color:var(--red)">15 ФЕВ</div>
+      <div class="dl-info">
+        <div class="dl-title">Эссе «Цифровая трансформация» — МГУ</div>
+        <div class="dl-sub">Автор: Наталья П. · Статус: На проверке антиплагиата</div>
+      </div>
+      <div class="dl-days" style="background:var(--redl);color:var(--red)">🔥 Сегодня</div>
+    </div>
+
+    <div class="deadline-item danger">
+      <div class="dl-date" style="color:var(--red)">15 ФЕВ</div>
+      <div class="dl-info">
+        <div class="dl-title">Реферат «История экономических учений» — РЭУ</div>
+        <div class="dl-sub">Автор: Не назначен! · Статус: Новый заказ</div>
+      </div>
+      <div class="dl-days" style="background:var(--redl);color:var(--red)">⚠️ Срочно</div>
+    </div>
+
+    <div class="deadline-item warn">
+      <div class="dl-date" style="color:var(--c2)">16 ФЕВ</div>
+      <div class="dl-info">
+        <div class="dl-title">Контрольная «Теория вероятностей» — НГТУ</div>
+        <div class="dl-sub">Автор: Дмитрий В. · Готовность: 80% ✓</div>
+      </div>
+      <div class="dl-days" style="background:var(--c2l);color:var(--c2)">⏱ 1 день</div>
+    </div>
+
+    <div class="deadline-item warn">
+      <div class="dl-date" style="color:var(--c2)">18 ФЕВ</div>
+      <div class="dl-info">
+        <div class="dl-title">Диплом «Финансовая устойчивость» — СПбГУЭФ</div>
+        <div class="dl-sub">Автор: Алексей С. · Готовность: 60% — нужен контроль</div>
+      </div>
+      <div class="dl-days" style="background:var(--c2l);color:var(--c2)">⏱ 3 дня</div>
+    </div>
+
+    <div class="deadline-item ok">
+      <div class="dl-date" style="color:var(--c5)">20 ФЕВ</div>
+      <div class="dl-info">
+        <div class="dl-title">Курсовая «Маркетинговый анализ» — МГТУ</div>
+        <div class="dl-sub">Автор: Не назначен · Статус: Новый — назначить автора</div>
+      </div>
+      <div class="dl-days" style="background:var(--c5l);color:var(--c5)">✓ 5 дней</div>
+    </div>
+
+    <div class="deadline-item ok">
+      <div class="dl-date" style="color:var(--c5)">22 ФЕВ</div>
+      <div class="dl-info">
+        <div class="dl-title">Курсовая «Гражданско-правовые договоры» — ВШЭ</div>
+        <div class="dl-sub">Автор: Мария К. · Готовность: 30% — всё под контролем</div>
+      </div>
+      <div class="dl-days" style="background:var(--c5l);color:var(--c5)">✓ 7 дней</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- =================== AUTHORS =================== -->
+<div class="page" id="page-authors">
+  <div class="page-header">
+    <div>
+      <div class="page-title">База авторов</div>
+      <div class="page-sub">Фрилансеры, специализация, загрузка и рейтинг</div>
+    </div>
+    <button class="btn btn-primary" onclick="openAuthorModal()">+ Добавить автора</button>
+  </div>
+
+  <div class="summary-row">
+    <div class="sum-card">
+      <div class="sum-label">Всего авторов</div>
+      <div class="sum-val">4</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Свободны сейчас</div>
+      <div class="sum-val" style="color:var(--c5)">1</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Активных заказов</div>
+      <div class="sum-val" style="color:var(--c3)">5</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Средний рейтинг</div>
+      <div class="sum-val" style="color:var(--c2)">4.7 ★</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Автор</th>
+          <th>Специализации</th>
+          <th>Активных</th>
+          <th>Выполнено</th>
+          <th>Рейтинг</th>
+          <th>Ставка</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="author-avatar" style="background:var(--c6);width:34px;height:34px;font-size:12px">АС</div>
+              <div>
+                <div style="font-weight:600">Алексей Смирнов</div>
+                <div style="font-size:11px;color:var(--muted)">@alex_author</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span class="badge badge-purple">Финансы</span>
+              <span class="badge badge-blue">Логистика</span>
+              <span class="badge badge-blue">Экономика</span>
+            </div>
+          </td>
+          <td><strong>2</strong></td>
+          <td>47</td>
+          <td><span class="stars">★★★★★</span> <span style="font-size:12px;font-weight:700">4.9</span></td>
+          <td style="font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700">50%</td>
+          <td><span class="badge badge-yellow">⚡ Занят</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="author-avatar" style="background:var(--c3);width:34px;height:34px;font-size:12px">МК</div>
+              <div>
+                <div style="font-weight:600">Мария Козлова</div>
+                <div style="font-size:11px;color:var(--muted)">@maria_k</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span class="badge badge-green">Право</span>
+              <span class="badge badge-green">Бухучёт</span>
+              <span class="badge badge-blue">Менеджмент</span>
+            </div>
+          </td>
+          <td><strong>2</strong></td>
+          <td>63</td>
+          <td><span class="stars">★★★★★</span> <span style="font-size:12px;font-weight:700">4.8</span></td>
+          <td style="font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700">45%</td>
+          <td><span class="badge badge-yellow">⚡ Занят</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="author-avatar" style="background:var(--c5);width:34px;height:34px;font-size:12px">ДВ</div>
+              <div>
+                <div style="font-weight:600">Дмитрий Волков</div>
+                <div style="font-size:11px;color:var(--muted)">@dmitry_math</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span class="badge badge-blue">Математика</span>
+              <span class="badge badge-blue">Физика</span>
+              <span class="badge badge-purple">IT / Программирование</span>
+            </div>
+          </td>
+          <td><strong>1</strong></td>
+          <td>31</td>
+          <td><span class="stars">★★★★☆</span> <span style="font-size:12px;font-weight:700">4.5</span></td>
+          <td style="font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700">50%</td>
+          <td><span class="badge badge-yellow">⚡ Занят</span></td>
+        </tr>
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div class="author-avatar" style="background:var(--c4);width:34px;height:34px;font-size:12px">НП</div>
+              <div>
+                <div style="font-weight:600">Наталья Петрова</div>
+                <div style="font-size:11px;color:var(--muted)">@natasha_text</div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex;flex-wrap:wrap;gap:4px">
+              <span class="badge badge-green">Гуманитарные</span>
+              <span class="badge badge-green">Психология</span>
+              <span class="badge badge-blue">Менеджмент</span>
+            </div>
+          </td>
+          <td><strong>1</strong></td>
+          <td>22</td>
+          <td><span class="stars">★★★★☆</span> <span style="font-size:12px;font-weight:700">4.6</span></td>
+          <td style="font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700">40%</td>
+          <td><span class="badge badge-green">✓ Свободен</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px">
+    <div style="font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
+      📌 Правила работы с авторами
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:var(--surface2);border-radius:10px;padding:14px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">💳 Оплата авторам</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Платим после получения полной оплаты от клиента</li>
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Новый автор — сначала тестовый заказ</li>
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Просрочка дедлайна — штраф 10–20% гонорара</li>
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Антиплагиат не пройден — переделывает за свой счёт</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:14px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">🎯 Наш заработок на заказе</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Алексей С.: 50% автору, 50% нам</li>
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Мария К.: 45% автору, 55% нам</li>
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Дмитрий В.: 50% автору, 50% нам</li>
+          <li style="padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--muted)">→</span> Наталья П.: 40% автору, 60% нам</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== FINANCE =================== -->
+<div class="page" id="page-finance">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Финансы</div>
+      <div class="page-sub">Текущая неделя · Выручка, затраты, прибыль</div>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="sum-card">
+      <div class="sum-label">Выручка (неделя)</div>
+      <div class="sum-val" style="color:var(--c5)">14 400 ₽</div>
+      <div class="sum-sub">Получено + ожидаем</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Авторам (неделя)</div>
+      <div class="sum-val" style="color:var(--c4)">6 880 ₽</div>
+      <div class="sum-sub">~48% от выручки</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Прибыль</div>
+      <div class="sum-val" style="color:var(--c1)">7 520 ₽</div>
+      <div class="sum-sub">~52% маржа</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-label">Ждём доплат</div>
+      <div class="sum-val" style="color:var(--c2)">3 200 ₽</div>
+      <div class="sum-sub">2 заказа</div>
+    </div>
+  </div>
+
+  <div class="fin-grid">
+    <div class="fin-card">
+      <h3>💰 Поступления этой недели</h3>
+      <div class="fin-row"><span class="label">Диплом — Финансовая устойчивость (50%)</span><span class="val" style="color:var(--c5)">6 000 ₽</span></div>
+      <div class="fin-row"><span class="label">Курсовая — Право (50% предоплата)</span><span class="val" style="color:var(--c5)">2 000 ₽</span></div>
+      <div class="fin-row"><span class="label">Контрольная — Математика (100%)</span><span class="val" style="color:var(--c5)">1 800 ₽</span></div>
+      <div class="fin-row"><span class="label">Реферат — История эконом. (100%)</span><span class="val" style="color:var(--c5)">1 200 ₽</span></div>
+      <div class="fin-row"><span class="label">Курсовая — Логистика (50% остаток)</span><span class="val" style="color:var(--c2)">2 000 ₽ ⏳</span></div>
+      <div class="fin-row"><span class="label">Курсовая — Маркетинг (50% предоплата)</span><span class="val" style="color:var(--c2)">1 750 ₽ ⏳</span></div>
+      <div class="fin-total">
+        <span class="label">Итого выручка</span>
+        <span class="val">14 750 ₽</span>
+      </div>
+    </div>
+
+    <div class="fin-card">
+      <h3>📊 Расходы и маржинальность</h3>
+      <div class="fin-row"><span class="label">Алексей С. — Диплом (50%)</span><span class="val" style="color:var(--c4)">-6 000 ₽</span></div>
+      <div class="fin-row"><span class="label">Мария К. — Курсовая Право (45%)</span><span class="val" style="color:var(--c4)">-1 800 ₽</span></div>
+      <div class="fin-row"><span class="label">Дмитрий В. — Контрольная (50%)</span><span class="val" style="color:var(--c4)">-900 ₽</span></div>
+      <div class="fin-row"><span class="label">Наталья П. — Эссе (40%)</span><span class="val" style="color:var(--c4)">-880 ₽</span></div>
+      <div class="fin-row"><span class="label">Продвижение Авито</span><span class="val" style="color:var(--c4)">-500 ₽</span></div>
+      <div class="fin-row"><span class="label">Антиплагиат.ру (проверки)</span><span class="val" style="color:var(--c4)">-300 ₽</span></div>
+      <div class="fin-total">
+        <span class="label">Чистая прибыль</span>
+        <span class="val">4 370 ₽</span>
+      </div>
+    </div>
+
+    <div class="fin-card" style="grid-column:1/-1">
+      <h3>📈 Цели по неделям</h3>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px">
+        <div style="background:var(--surface2);border-radius:10px;padding:14px;text-align:center">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">Неделя 1</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:var(--c2)">5–8</div>
+          <div style="font-size:12px;color:var(--muted)">заявок</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--c5);margin-top:6px">15 000 ₽</div>
+          <div style="font-size:11px;color:var(--muted)">выручка</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:10px;padding:14px;text-align:center">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">Неделя 2</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:var(--c2)">8–12</div>
+          <div style="font-size:12px;color:var(--muted)">заявок</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--c5);margin-top:6px">25 000 ₽</div>
+          <div style="font-size:11px;color:var(--muted)">выручка</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:10px;padding:14px;text-align:center">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px">Неделя 3</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:var(--c2)">12–16</div>
+          <div style="font-size:12px;color:var(--muted)">заявок</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--c5);margin-top:6px">40 000 ₽</div>
+          <div style="font-size:11px;color:var(--muted)">выручка</div>
+        </div>
+        <div style="background:var(--c1l);border-radius:10px;padding:14px;text-align:center;border:1.5px solid rgba(91,79,232,.2)">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--c1);margin-bottom:6px">Неделя 4 🎯</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:900;color:var(--c1)">15–20</div>
+          <div style="font-size:12px;color:var(--c1)">заявок</div>
+          <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--c1);margin-top:6px">60 000 ₽</div>
+          <div style="font-size:11px;color:var(--c1)">выручка</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== RULES =================== -->
+<div class="page" id="page-rules">
+  <div class="page-header">
+    <div>
+      <div class="page-title">Регламент операционки</div>
+      <div class="page-sub">Правила и зоны ответственности Толи и Тани</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
+    <div style="background:var(--surface);border:2px solid var(--c1);border-radius:16px;padding:24px">
+      <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;color:var(--c1);margin-bottom:4px">👨 Толя</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Продажи · Авито · Клиенты</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13px">
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Отвечать на заявки в течение 15 минут</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Квалификация клиента, выставление цены</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Получение предоплаты и закрытие сделки</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Ежедневное обновление объявлений Авито</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Передача брифа автору после предоплаты</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Получение и отправка готовой работы клиенту</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Контроль дедлайнов и статусов заказов</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c1);font-weight:700">→</span> Еженедельный финансовый отчёт (пятница)</li>
+      </ul>
+    </div>
+    <div style="background:var(--surface);border:2px solid var(--c4);border-radius:16px;padding:24px">
+      <div style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:900;color:var(--c4);margin-bottom:4px">👩 Таня</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Контент · База клиентов · Авторы</div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13px">
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> 1 пост в день в ВКонтакте и Telegram</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> Рассылка по базе клиентов (2 раза в неделю)</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> Сбор и публикация отзывов на Авито</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> Ведение базы авторов, поиск новых</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> Контроль качества работ перед сдачей</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> Оплата авторам после получения денег от клиента</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> Реферальная программа и повторные продажи</li>
+        <li style="padding-left:16px;position:relative"><span style="position:absolute;left:0;color:var(--c4);font-weight:700">→</span> Планирование контента на следующую неделю</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px">
+    <div style="font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px">📋 Ежедневный ритуал (10 минут утром)</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div style="background:var(--surface2);border-radius:10px;padding:14px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">☀️ Утро (Толя)</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text)">
+          <li>☐ Проверить новые заявки</li>
+          <li>☐ Обновить объявления Авито</li>
+          <li>☐ Проверить дедлайны сегодня</li>
+          <li>☐ Написать авторам статус</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:14px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">🌤 День (оба)</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text)">
+          <li>☐ Ответы на сообщения &lt;15 мин</li>
+          <li>☐ Пост в ВКонтакте (Таня)</li>
+          <li>☐ Контроль авторов в работе</li>
+          <li>☐ Фиксировать новые заказы</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface2);border-radius:10px;padding:14px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px">🌙 Вечер (оба)</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text)">
+          <li>☐ Проверить готовые работы</li>
+          <li>☐ Обновить статусы в канбане</li>
+          <li>☐ Сводка: заявки / оплаты дня</li>
+          <li>☐ Планирование на завтра</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--redl);border:1px solid rgba(240,59,59,.2);border-radius:16px;padding:20px">
+    <div style="font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;color:var(--red);margin-bottom:12px">🚨 Красные линии — никогда не делать</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:#C0392B">
+      <div style="padding-left:16px;position:relative"><span style="position:absolute;left:0">✗</span> Брать заказ без предоплаты</div>
+      <div style="padding-left:16px;position:relative"><span style="position:absolute;left:0">✗</span> Отдавать работу до получения остатка</div>
+      <div style="padding-left:16px;position:relative"><span style="position:absolute;left:0">✗</span> Платить автору до оплаты клиентом</div>
+      <div style="padding-left:16px;position:relative"><span style="position:absolute;left:0">✗</span> Называть цену не зная объёма</div>
+      <div style="padding-left:16px;position:relative"><span style="position:absolute;left:0">✗</span> Брать заказ если нет свободного автора</div>
+      <div style="padding-left:16px;position:relative"><span style="position:absolute;left:0">✗</span> Обещать срок без буфера +1 день</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NEW ORDER -->
+<div class="modal-overlay" id="modal" style="display:none" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Новый заказ</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Тип работы</label>
+          <select class="form-input">
+            <option>Курсовая</option>
+            <option>Реферат</option>
+            <option>Диплом / ВКР</option>
+            <option>Контрольная</option>
+            <option>Эссе</option>
+            <option>Отчёт по практике</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Предмет</label>
+          <input class="form-input" type="text" placeholder="Экономика, Право...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Тема работы</label>
+        <input class="form-input" type="text" placeholder="Введите тему...">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Клиент (имя / контакт)</label>
+          <input class="form-input" type="text" placeholder="Имя или @ник">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ВУЗ</label>
+          <input class="form-input" type="text" placeholder="МГУ, ВШЭ...">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Дедлайн клиента</label>
+          <input class="form-input" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Срок сдачи нам</label>
+          <input class="form-input" type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Объём (страниц)</label>
+          <input class="form-input" type="number" placeholder="30">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Антиплагиат (%)</label>
+          <input class="form-input" type="number" placeholder="70">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Цена клиента (₽)</label>
+          <input class="form-input" type="number" placeholder="3500">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Автор</label>
+          <select class="form-input">
+            <option value="">Не назначен</option>
+            <option>Алексей С.</option>
+            <option>Мария К.</option>
+            <option>Дмитрий В.</option>
+            <option>Наталья П.</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Канал привлечения</label>
+        <select class="form-input">
+          <option>Авито</option>
+          <option>ВКонтакте</option>
+          <option>Сарафан / рекомендация</option>
+          <option>Рассылка по базе</option>
+          <option>Telegram</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Отмена</button>
+      <button class="btn btn-primary" onclick="closeModal()">💾 Создать заказ</button>
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+<!-- ═══ 04 ФИНМОДЕЛЬ ═══ -->
+<div class="sp" id="page-fin">
+
+<div class="wrap">
+
+  <div class="hdr">
+    <div>
+      <h1>Финансовая<br><span>модель</span></h1>
+      <p>Помощь студентам · Толя &amp; Таня · Горизонт — 2 месяца</p>
+    </div>
+    <div class="goal-badge">
+      <div class="top">🎯 Цель к концу месяца 2</div>
+      <div class="num">150–200 тыс ₽</div>
+      <div class="sub">чистой прибыли <strong>в месяц</strong><br>каждому собственнику</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="controls">
+      <div class="ctrl-title">⚙️ Параметры модели на неделю</div>
+
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--green);font-weight:700;margin-bottom:12px">📊 Доходная часть (неделя)</div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Заказов в неделю (старт)</span><span class="ctrl-val" id="v-orders">8</span></div>
+        <input type="range" id="s-orders" min="1" max="40" value="8" oninput="recalc()">
+        <div class="ctrl-mm"><span>1</span><span>40</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Средний чек, ₽</span><span class="ctrl-val" id="v-check">5 000</span></div>
+        <input type="range" id="s-check" min="1000" max="25000" step="100" value="5000" oninput="recalc()">
+        <div class="ctrl-mm"><span>1 000 ₽</span><span>25 000 ₽</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Авторам, % от чека</span><span class="ctrl-val" id="v-author">35</span></div>
+        <input type="range" id="s-author" min="20" max="65" value="35" oninput="recalc()">
+        <div class="ctrl-mm"><span>20%</span><span>65%</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--red);font-weight:700;margin-bottom:12px">💸 Расходы (в месяц)</div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Авито (продвижение), ₽/мес</span><span class="ctrl-val ctrl-val-r" id="v-avito">2 500</span></div>
+        <input type="range" id="s-avito" min="0" max="50000" step="500" value="2500" oninput="recalc()">
+        <div class="ctrl-mm"><span>0</span><span>50 000 ₽</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Антиплагиат, ₽/мес</span><span class="ctrl-val ctrl-val-r" id="v-antiplag">800</span></div>
+        <input type="range" id="s-antiplag" min="0" max="10000" step="100" value="800" oninput="recalc()">
+        <div class="ctrl-mm"><span>0</span><span>10 000 ₽</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Связь / телефон, ₽/мес</span><span class="ctrl-val ctrl-val-r" id="v-phone">800</span></div>
+        <input type="range" id="s-phone" min="0" max="3000" step="100" value="800" oninput="recalc()">
+        <div class="ctrl-mm"><span>0</span><span>3 000 ₽</span></div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Прочие расходы, ₽/мес</span><span class="ctrl-val ctrl-val-r" id="v-other">500</span></div>
+        <input type="range" id="s-other" min="0" max="10000" step="500" value="500" oninput="recalc()">
+        <div class="ctrl-mm"><span>0</span><span>10 000 ₽</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);font-weight:700;margin-bottom:12px">📈 Рост</div>
+
+      <div class="ctrl-group">
+        <div class="ctrl-label"><span class="ctrl-name">Рост заказов в неделю</span><span class="ctrl-val ctrl-val-b" id="v-growth">+2</span></div>
+        <input type="range" id="s-growth" min="0" max="6" step="1" value="2" oninput="recalc()">
+        <div class="ctrl-mm"><span>0 (без роста)</span><span>+6/нед</span></div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:10px;font-weight:700">Быстрые сценарии</div>
+      <div class="sc-btns">
+        <div class="sc-btn" onclick="applyS('pessimist',this)">😰 Пессимист</div>
+        <div class="sc-btn active" onclick="applyS('base',this)">📊 Базовый</div>
+        <div class="sc-btn" onclick="applyS('optimist',this)">🚀 Оптимист</div>
+        <div class="sc-btn" onclick="applyS('goal150',this)">🎯 Цель 150к</div>
+      </div>
+    </div>
+
+    <div class="right">
+
+      <!-- KPI текущий месяц -->
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Выручка / месяц</div>
+          <div class="kpi-val" id="kpi-rev" style="color:var(--green)">—</div>
+          <div class="kpi-sub">при стартовом кол-ве заказов</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Авторам / месяц</div>
+          <div class="kpi-val" id="kpi-auth" style="color:var(--red)">—</div>
+          <div class="kpi-sub" id="kpi-auth-p">% от выручки</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Расходы / месяц</div>
+          <div class="kpi-val" id="kpi-exp" style="color:var(--yellow)">—</div>
+          <div class="kpi-sub">фиксированные</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Прибыль / месяц</div>
+          <div class="kpi-val" id="kpi-net" style="color:var(--blue)">—</div>
+          <div class="kpi-sub" id="kpi-mrg">маржа —%</div>
+        </div>
+      </div>
+
+      <!-- OWNERS -->
+      <div class="month-goal">
+        <div class="mg-hdr">
+          <div class="mg-title">📈 Прогресс к цели — прибыль в месяц</div>
+          <div class="mg-note">Цель: 150 000 ₽/мес каждому</div>
+        </div>
+        <div class="owners-grid">
+          <div class="owner-card">
+            <div class="owner-name">👨 Толя</div>
+            <div class="owner-desc">50% от чистой прибыли в месяц</div>
+            <div class="owner-val" id="tolya-val" style="color:var(--green)">—</div>
+            <div class="prog-wrap"><div class="prog-fill" id="tolya-bar" style="width:0%"></div></div>
+            <div class="prog-lbls"><span>0</span><span id="tolya-pct">0%</span><span>150 000 ₽</span></div>
+            <div class="goal-chip" id="tolya-chip">—</div>
+          </div>
+          <div class="owner-card">
+            <div class="owner-name">👩 Таня</div>
+            <div class="owner-desc">50% от чистой прибыли в месяц</div>
+            <div class="owner-val" id="tanya-val" style="color:var(--green)">—</div>
+            <div class="prog-wrap"><div class="prog-fill" id="tanya-bar" style="width:0%"></div></div>
+            <div class="prog-lbls"><span>0</span><span id="tanya-pct">0%</span><span>150 000 ₽</span></div>
+            <div class="goal-chip" id="tanya-chip">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P&L -->
+      <div class="breakdown">
+        <div class="bk-title">П&amp;У — структура месяца</div>
+        <div class="bk-row">
+          <span class="bk-name">💰 Выручка (заказы × чек × 4 нед)</span>
+          <div class="bk-bar"><div class="bk-fill" id="bf-rev" style="width:100%;background:var(--green)"></div></div>
+          <span class="bk-val" id="bv-rev" style="color:var(--green)">—</span>
+        </div>
+        <div class="bk-row">
+          <span class="bk-name">👥 Авторам</span>
+          <div class="bk-bar"><div class="bk-fill" id="bf-auth" style="background:var(--red)"></div></div>
+          <span class="bk-val" id="bv-auth" style="color:var(--red)">—</span>
+        </div>
+        <div class="bk-row">
+          <span class="bk-name">📱 Авито + Антиплагиат + Связь</span>
+          <div class="bk-bar"><div class="bk-fill" id="bf-fixed" style="background:var(--yellow)"></div></div>
+          <span class="bk-val" id="bv-fixed" style="color:var(--yellow)">—</span>
+        </div>
+        <div class="bk-row">
+          <span class="bk-name">📦 Прочие</span>
+          <div class="bk-bar"><div class="bk-fill" id="bf-other" style="background:var(--yellow)"></div></div>
+          <span class="bk-val" id="bv-other" style="color:var(--yellow)">—</span>
+        </div>
+        <div class="total-box">
+          <span class="lbl">✅ Чистая прибыль / месяц</span>
+          <span class="val" id="bv-net">—</span>
+        </div>
+        <div class="each-box">
+          <span class="lbl">Каждому собственнику / месяц</span>
+          <span class="val" id="bv-each">—</span>
+        </div>
+      </div>
+
+      <!-- WEEK TABLE -->
+      <div class="week-section">
+        <div class="wk-title">📅 Помесячный план — 2 месяца</div>
+        <div class="wk-sub">Каждая строка — одна неделя. «Прибыль/мес (экстр.)» — если весь месяц идти таким темпом. Цель — выйти на 150к к концу месяца 2.</div>
+        <div style="overflow-x:auto">
+          <table class="wk-table">
+            <thead>
+              <tr>
+                <th>Неделя</th>
+                <th>Заказов</th>
+                <th>Выручка нед</th>
+                <th>Авторам нед</th>
+                <th>Расходы нед</th>
+                <th>Прибыль нед</th>
+                <th>Прибыль/мес (экстр.)</th>
+                <th>Каждому/мес</th>
+                <th>% цели 150к</th>
+              </tr>
+            </thead>
+            <tbody id="wtbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SCENARIOS -->
+      <div class="scenarios">
+        <div class="sc-title">📊 Три сценария — прибыль/мес к концу месяца 2</div>
+        <div class="sc-grid">
+          <div class="sc-card sc-pess">
+            <div class="sc-lbl" style="color:var(--red)">😰 Пессимист</div>
+            <div class="sc-name" style="color:var(--red)">Медленный старт</div>
+            <div class="sc-det">5 зак/нед → +1/нед · чек 3 500 ₽<br>авторам 35% · расходы 4 100 ₽/мес</div>
+            <div class="sc-res" id="sc-pess" style="color:var(--red)">—<small>прибыль/мес к концу мес 2</small></div>
+            <div class="sc-apl" onclick="applyS('pessimist', document.querySelectorAll('.sc-btn')[0])">↗ Применить</div>
+          </div>
+          <div class="sc-card sc-base">
+            <div class="sc-lbl" style="color:var(--blue)">📊 Базовый</div>
+            <div class="sc-name" style="color:var(--blue)">Реалистичный</div>
+            <div class="sc-det">8 зак/нед → +2/нед · чек 5 000 ₽<br>авторам 35% · расходы 4 100 ₽/мес</div>
+            <div class="sc-res" id="sc-base" style="color:var(--blue)">—<small>прибыль/мес к концу мес 2</small></div>
+            <div class="sc-apl" onclick="applyS('base', document.querySelectorAll('.sc-btn')[1])">↗ Применить</div>
+          </div>
+          <div class="sc-card sc-opt">
+            <div class="sc-lbl" style="color:var(--green)">🚀 Оптимист</div>
+            <div class="sc-name" style="color:var(--green)">Полный газ</div>
+            <div class="sc-det">15 зак/нед → +3/нед · чек 6 000 ₽<br>авторам 35% · расходы 4 800 ₽/мес</div>
+            <div class="sc-res" id="sc-opt" style="color:var(--green)">—<small>прибыль/мес к концу мес 2</small></div>
+            <div class="sc-apl" onclick="applyS('optimist', document.querySelectorAll('.sc-btn')[2])">↗ Применить</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BREAKEVEN -->
+      <div class="breakeven">
+        <div class="be-title">⚖️ Ключевые пороги</div>
+        <div class="be-grid">
+          <div class="be-item">
+            <div class="be-lbl">Точка безубыточности</div>
+            <div class="be-val" id="be-min" style="color:var(--yellow)">—</div>
+            <div class="be-sub">мин. заказов/нед</div>
+          </div>
+          <div class="be-item">
+            <div class="be-lbl">Для 150к/мес каждому</div>
+            <div class="be-val" id="be-goal" style="color:var(--green)">—</div>
+            <div class="be-sub">заказов в неделю</div>
+          </div>
+          <div class="be-item">
+            <div class="be-lbl">Прибыль с 1 заказа</div>
+            <div class="be-val" id="be-order" style="color:var(--blue)">—</div>
+            <div class="be-sub">после выплаты автору</div>
+          </div>
+          <div class="be-item">
+            <div class="be-lbl">Нужный чек (15 зак/нед)</div>
+            <div class="be-val" id="be-check" style="color:var(--purple)">—</div>
+            <div class="be-sub">для 150к/мес каждому</div>
+          </div>
+          <div class="be-item">
+            <div class="be-lbl">Маржинальность</div>
+            <div class="be-val" id="be-margin" style="color:var(--blue)">—</div>
+            <div class="be-sub">чистая / выручка</div>
+          </div>
+          <div class="be-item">
+            <div class="be-lbl">Неделя достижения цели</div>
+            <div class="be-val" id="be-week" style="color:var(--green)">—</div>
+            <div class="be-sub">при текущем темпе</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+/* ═══════════════════════════════════════
+   ЕДИНЫЙ ЧИСТЫЙ JS — без дублей
+═══════════════════════════════════════ */
+
+// Хелпер getElementById
+function getEl(id) { return document.getElementById(id); }
+
+// ── 1. Глобальная навигация ──
+function switchPage(id, el) {
+  document.querySelectorAll('.sp').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-tab').forEach(function(t) { t.classList.remove('active'); });
+  var pg = getEl('page-' + id);
+  if (pg) pg.classList.add('active');
+  if (el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── 2. Раскрытие этапов воронки ──
+function toggle(el) {
+  var isActive = el.classList.contains('active');
+  var vorPage = getEl('page-vor');
+  if (vorPage) {
+    vorPage.querySelectorAll('.stage').forEach(function(s) { s.classList.remove('active'); });
+  }
+  if (!isActive) el.classList.add('active');
+}
+
+// ── 3. Внутренние вкладки операционки ──
+function showPage(id) {
+  var root = getEl('page-ops');
+  if (root) {
+    root.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+    root.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+  }
+  var pg = getEl('page-' + id);
+  if (pg) pg.classList.add('active');
+  if (event && event.currentTarget) event.currentTarget.classList.add('active');
+}
+
+function openModal() {
+  var m = getEl('modal');
+  if (m) m.style.display = 'flex';
+}
+function closeModal() {
+  var m = getEl('modal');
+  if (m) m.style.display = 'none';
+}
+function openAuthorModal() {
+  alert('Форма добавления автора — заполните данные нового фрилансера');
+}
+
+// ── 4. Финансовая модель ──
+var SC = {
+  pessimist: { orders:5,  check:3500, author:35, avito:2500, antiplag:800, phone:800, other:500, growth:1 },
+  base:      { orders:8,  check:5000, author:35, avito:2500, antiplag:800, phone:800, other:500, growth:2 },
+  optimist:  { orders:15, check:6000, author:35, avito:2500, antiplag:800, phone:800, other:500, growth:3 },
+  goal150:   { orders:20, check:5000, author:35, avito:2500, antiplag:800, phone:800, other:500, growth:2 }
+};
+
+var fmt = function(n) {
+  return Math.abs(n) >= 1000
+    ? (n/1000).toFixed(n % 1000 === 0 ? 0 : 1) + ' тыс ₽'
+    : Math.round(n) + ' ₽';
+};
+var fmtN = function(n) { return Math.round(n).toLocaleString('ru'); };
+var pct  = function(n) { return Math.round(n) + '%'; };
+
+function getP() {
+  return {
+    orders:   +(getEl('s-orders')   ? getEl('s-orders').value   : 8),
+    check:    +(getEl('s-check')    ? getEl('s-check').value    : 5000),
+    author:   +(getEl('s-author')   ? getEl('s-author').value   : 35) / 100,
+    avito:    +(getEl('s-avito')    ? getEl('s-avito').value    : 2500),
+    antiplag: +(getEl('s-antiplag') ? getEl('s-antiplag').value : 800),
+    phone:    +(getEl('s-phone')    ? getEl('s-phone').value    : 800),
+    other:    +(getEl('s-other')    ? getEl('s-other').value    : 500),
+    growth:   +(getEl('s-growth')   ? getEl('s-growth').value   : 2)
+  };
+}
+
+function set(id, v)  { var e = getEl(id); if (e) e.textContent = v; }
+function setW(id, w) { var e = getEl(id); if (e) e.style.width = Math.min(100, Math.max(0, w)) + '%'; }
+
+function recalc() {
+  var p = getP();
+  var revenueWeek  = p.orders * p.check;
+  var revenueMonth = revenueWeek * 4;
+  var authorsMonth = revenueMonth * p.author;
+  var fixedMonth   = p.avito + p.antiplag + p.phone + p.other;
+  var profitMonth  = revenueMonth - authorsMonth - fixedMonth;
+  var perOwner     = profitMonth / 2;
+  var margin       = revenueMonth > 0 ? (profitMonth / revenueMonth * 100) : 0;
+  var profitPerOrder = p.check * (1 - p.author) - fixedMonth / (p.orders * 4);
+
+  // KPI cards
+  set('kpi-rev',     fmt(revenueMonth));
+  set('kpi-auth',    fmt(authorsMonth));
+  set('kpi-exp',     fmt(fixedMonth));
+  set('kpi-profit',  fmt(profitMonth));
+  set('kpi-margin',  pct(margin));
+
+  // Owner cards
+  ['tolya','tanya'].forEach(function(name) {
+    var el = getEl('owner-val-' + name);
+    if (el) el.textContent = fmt(perOwner);
+    var pct100 = perOwner / 1500;
+    setW('owner-prog-' + name, pct100);
+    var chip = getEl('owner-chip-' + name);
+    if (chip) {
+      if (perOwner >= 150000) {
+        chip.textContent = '✅ Цель достигнута'; chip.style.cssText = 'background:var(--greenl);color:var(--green)';
+      } else if (perOwner >= 90000) {
+        chip.textContent = '⚡ Близко к цели'; chip.style.cssText = 'background:var(--bluel);color:var(--blue)';
+      } else if (perOwner >= 50000) {
+        chip.textContent = '⏳ Нужно больше'; chip.style.cssText = 'background:var(--yellowl);color:var(--yellow)';
+      } else {
+        chip.textContent = '🔴 Далеко'; chip.style.cssText = 'background:var(--redl);color:var(--red)';
+      }
+      var pf = getEl('owner-prog-' + name);
+      if (pf) {
+        if (perOwner >= 150000) pf.style.background = 'var(--green)';
+        else if (perOwner >= 90000) pf.style.background = 'var(--blue)';
+        else if (perOwner >= 50000) pf.style.background = 'var(--yellow)';
+        else pf.style.background = 'var(--red)';
+      }
+    }
+  });
+
+  // Breakdown
+  set('bk-rev',    fmt(revenueMonth));  setW('bk-rev-bar',    100);
+  set('bk-auth',   fmt(authorsMonth));  setW('bk-auth-bar',   authorsMonth / revenueMonth * 100);
+  set('bk-fixed',  fmt(fixedMonth));    setW('bk-fixed-bar',  fixedMonth   / revenueMonth * 100);
+  set('bk-profit', fmt(profitMonth));   setW('bk-profit-bar', Math.max(0, profitMonth / revenueMonth * 100));
+  set('total-profit', fmt(profitMonth));
+  set('each-profit',  fmt(perOwner));
+
+  // Week table
+  var tbody = getEl('week-tbody');
+  if (tbody) {
+    tbody.innerHTML = '';
+    var weekOrders = p.orders;
+    for (var w = 1; w <= 8; w++) {
+      if (w === 1 || w === 5) {
+        var sepRow = document.createElement('tr');
+        sepRow.className = 'month-sep';
+        sepRow.innerHTML = '<td colspan="8">📅 ' + (w === 1 ? 'Месяц 1' : 'Месяц 2') + '</td>';
+        tbody.appendChild(sepRow);
+      }
+      var wRev    = weekOrders * p.check;
+      var wAuth   = wRev * p.author;
+      var wFixed  = fixedMonth / 4;
+      var wProfit = wRev - wAuth - wFixed;
+      var mProfit = wProfit * 4;
+      var mEach   = mProfit / 2;
+      var goalPct = Math.round(mEach / 1500);
+      var isGoal  = mEach >= 150000;
+
+      var tr = document.createElement('tr');
+      if (isGoal) tr.className = 'goal-row';
+      tr.innerHTML =
+        '<td>' + (isGoal ? '🎯 ' : '') + 'Нед ' + w + '</td>' +
+        '<td>' + weekOrders + '</td>' +
+        '<td>' + fmtN(Math.round(wRev)) + ' ₽</td>' +
+        '<td style="color:var(--red)">' + fmtN(Math.round(wAuth)) + ' ₽</td>' +
+        '<td style="color:var(--muted)">' + fmtN(Math.round(wFixed)) + ' ₽</td>' +
+        '<td style="font-weight:700">' + fmtN(Math.round(wProfit)) + ' ₽</td>' +
+        '<td style="font-weight:700;color:' + (mProfit >= 0 ? 'var(--green)' : 'var(--red)') + '">' + fmtN(Math.round(mProfit)) + ' ₽</td>' +
+        '<td style="font-weight:700;color:' + (mEach >= 150000 ? 'var(--green)' : mEach >= 90000 ? 'var(--blue)' : 'var(--muted)') + '">' + fmtN(Math.round(mEach)) + ' ₽ <small style="color:var(--muted);font-size:10px">(' + Math.min(goalPct,100) + '%)</small></td>';
+      tbody.appendChild(tr);
+      weekOrders += p.growth;
+    }
+  }
+
+  // Breakeven
+  var beOrders = fixedMonth / (p.check * (1 - p.author));
+  var be150k   = (300000 + fixedMonth) / (p.check * (1 - p.author) * 4);
+  var beCheck  = (300000 + fixedMonth) / (15 * 4 * (1 - p.author));
+  var beWeek   = 1;
+  var testOrders = p.orders;
+  for (var wi = 1; wi <= 52; wi++) {
+    var testProfit = testOrders * p.check * 4 * (1 - p.author) - fixedMonth;
+    if (testProfit / 2 >= 150000) { beWeek = wi; break; }
+    testOrders += p.growth;
+    beWeek = wi + 1;
+  }
+  set('be-orders', Math.ceil(beOrders / 4) + ' зак/нед');
+  set('be-150k',   Math.ceil(be150k) + ' зак/нед');
+  set('be-profit1', fmt(profitPerOrder));
+  set('be-check',  fmt(beCheck));
+  set('be-margin', pct(margin));
+  set('be-week',   beWeek <= 52 ? 'Неделя ' + beWeek : '>52 нед');
+
+  // Sliders display
+  ['orders','check','author','avito','antiplag','phone','other','growth'].forEach(function(id) {
+    var inp = getEl('s-' + id);
+    var disp = getEl('d-' + id);
+    if (inp && disp) {
+      var v = +inp.value;
+      if (id === 'author') disp.textContent = v + '%';
+      else if (id === 'orders') disp.textContent = v + ' зак/нед';
+      else if (id === 'growth') disp.textContent = '+' + v + ' зак/нед';
+      else disp.textContent = fmtN(v) + ' ₽';
+    }
+  });
+
+  // Scenarios update
+  var scData = [
+    { key:'pessimist', o:5,  g:1, c:3500 },
+    { key:'base',      o:8,  g:2, c:5000 },
+    { key:'optimist',  o:15, g:3, c:6000 }
+  ];
+  scData.forEach(function(sc) {
+    var week8Orders = sc.o + sc.g * 7;
+    var mPr = week8Orders * sc.c * 4 * (1 - p.author) - fixedMonth;
+    var mEa = mPr / 2;
+    var el = getEl('sc-res-' + sc.key);
+    if (el) el.textContent = fmt(mEa) + '/мес каждому';
+  });
+}
+
+function applyS(name, btn) {
+  var s = SC[name]; if (!s) return;
+  var fields = ['orders','check','author','avito','antiplag','phone','other','growth'];
+  fields.forEach(function(f) {
+    var el = getEl('s-' + f);
+    if (el) el.value = s[f];
+  });
+  document.querySelectorAll('.sc-btn').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  recalc();
+}
+
+// Init
+recalc();
+
+</script>
+</body>
+</html>
